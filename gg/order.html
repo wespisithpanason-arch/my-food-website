@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สั่งอาหาร</title>
+
+<style>
+body{
+  font-family:Arial, sans-serif;
+  margin:0;
+  background:
+    linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)),
+    url("https://i.pinimg.com/1200x/1c/b2/9f/1cb29fcf99b6c32ada2a6c01bdd4cd03.jpg");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+nav{
+  background:#0d47a1;
+  text-align:center;
+}
+nav a{
+  color:#fff;
+  padding:15px 20px;
+  display:inline-block;
+  text-decoration:none;
+}
+nav a:hover{
+  background:#1e88e5;
+}
+
+form{
+  max-width:700px;
+  margin:60px auto;
+  padding:40px;
+  background:rgba(255,255,255,0.95);
+  border-radius:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+form h2{
+  text-align:center;
+  color:#1565c0;
+  margin-bottom:30px;
+}
+
+input, textarea{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:12px;
+  border:1px solid #90caf9;
+  font-size:16px;
+}
+
+.row{
+  display:flex;
+  gap:15px;
+}
+.row input{
+  flex:1;
+}
+
+.map-box{
+  margin-top:20px;
+  padding:40px;
+  text-align:center;
+  border:2px dashed #90caf9;
+  border-radius:15px;
+  color:#1565c0;
+}
+
+.label-box{
+  margin-top:25px;
+}
+.label-box span{
+  display:inline-block;
+  padding:10px 25px;
+  border-radius:12px;
+  border:2px solid #90caf9;
+  margin-right:10px;
+  cursor:pointer;
+  color:#1565c0;
+}
+.label-box span:hover{
+  background:#e3f2fd;
+}
+
+.actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:30px;
+}
+
+.cancel-btn{
+  color:#0d47a1;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.submit-btn{
+  padding:14px 40px;
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 8px 25px rgba(30,136,229,0.4);
+}
+.submit-btn:hover{
+  transform:translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">หน้าแรก</a>
+  <a href="menu.html">เมนู</a>
+  <a href="cart.html">ตะกร้า</a>
+  <a href="order.html">สั่งอาหาร</a>
+  <a href="about.html">เกี่ยวกับเรา</a>
+</nav>
+
+<form onsubmit="order(); return false;">
+  <h2>📍 เพิ่มที่อยู่จัดส่ง</h2>
+
+  <!-- ชื่อ + เบอร์ -->
+  <div class="row">
+    <input type="text" placeholder="ชื่อ - นามสกุล" required>
+    <input type="tel" placeholder="เบอร์โทรศัพท์" required>
+  </div>
+
+  <!-- จังหวัด -->
+  <input type="text" placeholder="จังหวัด, อำเภอ, ตำบล, รหัสไปรษณีย์" required>
+
+  <!-- ที่อยู่ -->
+  <textarea rows="3" placeholder="ชื่อถนน, อาคาร, บ้านเลขที่" required></textarea>
+
+  <!-- แผนที่ -->
+  <div class="map-box">
+    ➕ เพิ่มตำแหน่งที่อยู่
+  </div>
+
+  <!-- Label -->
+  <div class="label-box">
+    <b>ตั้งชื่อที่อยู่:</b><br><br>
+    <span>บ้าน</span>
+    <span>ที่ทำงาน</span>
+  </div>
+
+  <!-- ปุ่ม -->
+  <div class="actions">
+    <a href="cart.html" class="cancel-btn">ยกเลิก</a>
+    <button type="submit" class="submit-btn">ยืนยัน</button>
+  </div>
+</form>
+
+<script>
+function order(){
+  localStorage.removeItem('cart');
+  window.location.href = "track.html";
+}
+</script>
+
+</body>
+</html>

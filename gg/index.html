@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>EasyFood Delivery</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.75)),
+    url("https://i.pinimg.com/1200x/1c/b2/9f/1cb29fcf99b6c32ada2a6c01bdd4cd03.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ===== Header ===== */
+header{
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    linear-gradient(135deg, #1e88e5, #0d47a1);
+  color: #fff;
+  padding: 35px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+header img{
+  width: 300px;
+  max-width: 90%;
+  margin-bottom: 10px;
+}
+
+header h1{
+  margin: 5px 0 0;
+  font-size: 38px;
+  font-weight: bold;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+header p{
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+/* ===== Navbar ===== */
+nav{
+  background: #0d47a1;
+  text-align: center;
+}
+
+nav a{
+  color: #fff;
+  padding: 15px 20px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+nav a:hover{
+  background: #1e88e5;
+}
+
+/* ===== Content ===== */
+section{
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 45px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+section h2{
+  font-size: 32px;
+  color: #1565c0;
+}
+
+section p{
+  font-size: 18px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* ===== Button ===== */
+.order-btn{
+  display: inline-block;
+  margin-top: 30px;
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+  color: #fff;
+  padding: 15px 35px;
+  font-size: 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.order-btn:hover{
+  transform: translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="EasyFood Delivery Logo">
+  <h1>EasyFood Delivery</h1>
+  <p>สั่งง่าย อร่อย ส่งเร็ว</p>
+</header>
+
+<nav>
+  <a href="index.html">หน้าแรก</a>
+  <a href="menu.html">เมนู</a>
+  <a href="cart.html">ตะกร้า</a>
+  <a href="order.html">สั่งอาหาร</a>
+  <a href="about.html">เกี่ยวกับเรา</a>
+</nav>
+
+<section>
+  <h2>ยินดีต้อนรับ</h2>
+  <p>
+    เว็บไซต์บริการสั่งอาหารออนไลน์ของ EasyFood<br>
+    จัดทำเพื่อการศึกษา ใช้งานง่าย สะดวก รวดเร็ว
+  </p>
+
+  <a href="menu.html" class="order-btn">🍔 เลือกเมนูอาหาร</a>
+</section>
+
+</body>
+</html>

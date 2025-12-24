@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>เมนูอาหาร | ร้านอร่อยตามสั่ง</title>
+
+<style>
+body{
+  font-family:Arial, sans-serif;
+  margin:0;
+  background:
+    linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+    url("https://i.pinimg.com/1200x/1c/b2/9f/1cb29fcf99b6c32ada2a6c01bdd4cd03.jpg");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:40px 20px;
+}
+header h1{ font-size:40px; color:#0d47a1; }
+header p{ font-size:18px; color:#333; }
+
+/* NAV */
+nav{
+  background:#0d47a1;
+  text-align:center;
+}
+nav a{
+  color:#fff;
+  padding:15px 20px;
+  display:inline-block;
+  text-decoration:none;
+}
+nav a:hover{ background:#1e88e5; }
+
+/* SEARCH */
+.search-box{
+  max-width:1000px;
+  margin:30px auto 0;
+  text-align:center;
+}
+.search-box input{
+  width:90%;
+  max-width:500px;
+  padding:14px 18px;
+  border-radius:30px;
+  border:2px solid #90caf9;
+  font-size:16px;
+}
+
+/* CATEGORY */
+.category, .category-normal{
+  max-width:1000px;
+  margin:40px auto 15px;
+  padding:15px 25px;
+  color:#fff;
+  border-radius:15px;
+  font-size:20px;
+  font-weight:bold;
+}
+.category{ background:linear-gradient(135deg,#ff9800,#f57c00); }
+.category-normal{ background:linear-gradient(135deg,#1e88e5,#0d47a1); }
+
+/* GRID */
+.menu-grid{
+  max-width:1000px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+/* CARD */
+.card{
+  padding:20px;
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+.shop-name{
+  font-size:14px;
+  font-weight:bold;
+  color:#0d47a1;
+  background:#e3f2fd;
+  padding:6px 10px;
+  border-radius:10px;
+  display:inline-block;
+  margin-bottom:8px;
+}
+.menu-img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:15px;
+}
+.card h3{ margin:10px 0 5px; color:#1565c0; }
+.review{
+  font-size:14px;
+  background:#f5f5f5;
+  padding:8px;
+  border-radius:10px;
+  margin:8px 0;
+}
+
+input[type=number]{ width:70px; padding:6px; }
+button{
+  background:#1e88e5;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.center{text-align:center;}
+.go-cart-btn{
+  display:inline-block;
+  margin:40px auto;
+  background:#0d47a1;
+  color:#fff;
+  padding:16px 35px;
+  border-radius:30px;
+  text-decoration:none;
+}
+
+@media(max-width:768px){
+  .menu-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍽️ ร้านอร่อยตามสั่ง</h1>
+  <p>อาหารจานเดียว รสชาติจัดจ้าน ราคาเป็นกันเอง</p>
+</header>
+
+<nav>
+  <a href="index.html">หน้าแรก</a>
+  <a href="menu.html">เมนู</a>
+  <a href="cart.html">ตะกร้า</a>
+  <a href="order.html">สั่งอาหาร</a>
+  <a href="about.html">เกี่ยวกับเรา</a>
+</nav>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="🔍 ค้นหาเมนู เช่น ผัดไทย, กะเพรา">
+</div>
+
+<!-- เมนูแนะนำ -->
+<div class="category">⭐ เมนูแนะนำ</div>
+<div class="menu-grid">
+
+  <div class="card">
+    <div class="shop-name">🍽️ ครัวบ้านลุง</div>
+    <img src="ChatGPT Image 25 ธ.ค. 2568 01_01_17.png" class="menu-img">
+    <h3>ผัดไทยไก่ – 60 บาท</h3>
+    <div class="review">⭐⭐⭐⭐⭐ ไก่อร่อยมาก เส้นนุ่ม</div>
+    จำนวน <input type="number" value="1" id="r1"><br><br>
+    <button onclick="addItem('ผัดไทยไก่',60,'r1')">เพิ่มลงตะกร้า</button>
+  </div>
+
+  <div class="card">
+    <div class="shop-name">🍽️ ร้านป้าแดง</div>
+    <img src="paddt.jpg" class="menu-img">
+    <h3>ผัดไทย – 70 บาท</h3>
+    <div class="review">⭐⭐⭐⭐ เส้นนุ่ม อร่อย</div>
+    จำนวน <input type="number" value="1" id="r2"><br><br>
+    <button onclick="addItem('ผัดไทย',70,'r2')">เพิ่มลงตะกร้า</button>
+  </div>
+
+</div>
+
+<!-- อาหารจานเดียว -->
+<div class="category-normal">🍛 อาหารจานเดียว</div>
+<div class="menu-grid">
+
+  <div class="card">
+    <div class="shop-name">🍽️ ร้านอร่อยตามสั่ง</div>
+    <img src="kapr.jpg" class="menu-img">
+    <h3>ข้าวกะเพราหมู – 50 บาท</h3>
+    <div class="review">⭐⭐⭐⭐⭐ ลูกค้าประจำแนะนำ</div>
+    จำนวน <input type="number" value="1" id="m1"><br><br>
+    <button onclick="addItem('ข้าวกะเพราหมู',50,'m1')">เพิ่มลงตะกร้า</button>
+  </div>
+
+  <div class="card">
+    <div class="shop-name">🍽️ ร้านอร่อยตามสั่ง</div>
+    <img src="kpk.jpg" class="menu-img">
+    <h3>ข้าวผัดกุ้ง – 60 บาท</h3>
+    <div class="review">⭐⭐⭐⭐ ผัดหอม ไม่มัน</div>
+    จำนวน <input type="number" value="1" id="m2"><br><br>
+    <button onclick="addItem('ข้าวผัดกุ้ง',60,'m2')">เพิ่มลงตะกร้า</button>
+  </div>
+
+  <div class="card">
+    <div class="shop-name">🍽️ ร้านอร่อยตามสั่ง</div>
+    <img src="kaij.jpg" class="menu-img">
+    <h3>ข้าวไข่เจียว – 40 บาท</h3>
+    <div class="review">⭐⭐⭐⭐⭐ เด็กกินได้ ผู้ใหญ่ชอบ</div>
+    จำนวน <input type="number" value="1" id="m3"><br><br>
+    <button onclick="addItem('ข้าวไข่เจียว',40,'m3')">เพิ่มลงตะกร้า</button>
+  </div>
+
+  <div class="card">
+    <div class="shop-name">🍽️ ร้านอร่อยตามสั่ง</div>
+    <img src="todka.jpg" class="menu-img">
+    <h3>ข้าวหมูทอดกระเทียม – 50 บาท</h3>
+    <div class="review">⭐⭐⭐⭐ หมูนุ่ม กระเทียมหอม</div>
+    จำนวน <input type="number" value="1" id="m4"><br><br>
+    <button onclick="addItem('ข้าวหมูทอดกระเทียม',50,'m4')">เพิ่มลงตะกร้า</button>
+  </div>
+
+</div>
+
+<div class="center">
+  <a href="cart.html" class="go-cart-btn">🛒 ไปหน้าตะกร้า</a>
+</div>
+
+<script>
+function addItem(name, price, qtyId){
+  let qty = parseInt(document.getElementById(qtyId).value);
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({name, price, qty});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("เพิ่มลงตะกร้าแล้ว");
+}
+
+document.getElementById("search").addEventListener("keyup", function(){
+  let keyword = this.value.toLowerCase();
+  document.querySelectorAll(".card").forEach(card=>{
+    card.style.display = card.innerText.toLowerCase().includes(keyword) ? "" : "none";
+  });
+});
+</script>
+
+</body>
+</html>

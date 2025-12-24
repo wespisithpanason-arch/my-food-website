@@ -1,0 +1,8 @@
+.menu-img{
+  max-width:300px;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+  display:block;
+  margin:10px auto;
+}

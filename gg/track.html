@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ติดตามอาหาร</title>
+
+<style>
+body{
+  font-family:Arial, sans-serif;
+  margin:0;
+  background:
+    linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+    url("https://i.pinimg.com/1200x/1c/b2/9f/1cb29fcf99b6c32ada2a6c01bdd4cd03.jpg");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+/* เมนู */
+nav{
+  background:#0d47a1;
+  text-align:center;
+}
+nav a{
+  color:#fff;
+  padding:15px 20px;
+  display:inline-block;
+  text-decoration:none;
+}
+nav a:hover{
+  background:#1e88e5;
+}
+
+/* กล่องติดตาม */
+.box{
+  background:rgba(255,255,255,0.95);
+  margin:80px auto;
+  padding:40px;
+  border-radius:25px;
+  max-width:500px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+.box h2{
+  color:#1565c0;
+  margin-bottom:10px;
+}
+
+/* เวลาโดยประมาณ */
+.eta{
+  font-size:16px;
+  color:#444;
+  margin-bottom:25px;
+}
+
+/* สถานะ */
+.status{
+  font-size:22px;
+  margin:20px 0;
+  padding:18px;
+  border-radius:15px;
+  background:#e3f2fd;
+  color:#0d47a1;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+/* แถบขั้นตอน */
+.steps{
+  margin-top:30px;
+  text-align:left;
+  font-size:16px;
+  color:#555;
+}
+.steps div{
+  margin-bottom:10px;
+}
+.steps span{
+  margin-right:8px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">หน้าแรก</a>
+  <a href="menu.html">เมนู</a>
+  <a href="cart.html">ตะกร้า</a>
+  <a href="order.html">สั่งอาหาร</a>
+  <a href="about.html">เกี่ยวกับเรา</a>
+</nav>
+
+<div class="box">
+  <h2>🚴‍♂️ ติดตามอาหาร</h2>
+
+  <div class="eta" id="eta">
+    ⏱️ ระยะเวลาจัดส่งโดยประมาณ: 30 นาที
+  </div>
+
+  <div class="status" id="status">
+    🏪 ร้านค้ากำลังรับออเดอร์...
+  </div>
+
+  <div class="steps">
+    <div><span>✔</span> รับออเดอร์</div>
+    <div><span>✔</span> เตรียมอาหาร</div>
+    <div><span>✔</span> จัดส่ง</div>
+    <div><span>✔</span> ถึงปลายทาง</div>
+  </div>
+</div>
+
+<script>
+const statusText = document.getElementById("status");
+const etaText = document.getElementById("eta");
+
+setTimeout(()=>{
+  statusText.innerText = "👨‍🍳 ร้านค้ากำลังทำอาหาร";
+  etaText.innerText = "⏱️ ระยะเวลาจัดส่งโดยประมาณ: 20 นาที";
+}, 2000);
+
+setTimeout(()=>{
+  statusText.innerText = "🛵 ไรเดอร์กำลังจัดส่ง";
+  etaText.innerText = "⏱️ ระยะเวลาจัดส่งโดยประมาณ: 10 นาที";
+}, 5000);
+
+setTimeout(()=>{
+  statusText.innerText = "✅ อาหารถึงแล้ว ขอบคุณที่ใช้บริการ EasyFood";
+  etaText.innerText = "🎉 จัดส่งสำเร็จ";
+}, 8000);
+</script>
+
+</body>
+</html>
